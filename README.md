@@ -2,7 +2,9 @@
 
 > Um objeto que transforma a proximidade do utilizador em movimento de partículas digitais, quando este se aproxima ou afasta, para criar uma experiência visual interativa.
 
-![Fotografia principal do protótipo](media/foto-principal.jpg)
+![Fotografia principal do protótipo]
+
+![alt text](Protótipo.png)
 
 **Dupla:** Adriana Gomes · Matilde Ferreira\
 **Turma:** TM
