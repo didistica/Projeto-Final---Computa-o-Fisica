@@ -4,8 +4,8 @@
 
 ![Fotografia principal do protótipo](media/foto-principal.jpg)
 
-**Dupla:** [Adriana Gomes] · [Matilde Ferreira]\
-**Turma:** [TM]\
+**Dupla:** Adriana Gomes · Matilde Ferreira\
+**Turma:** TM
 **Design de Inovação · Exercício Final de Computação Física · ESELx 2026/27**
 
 ---
@@ -16,10 +16,15 @@ O projeto TRACE pretende explorar a relação entre o corpo humano e o ambiente 
 A intenção é artística e expressiva: criar uma experiência imersiva em que a presença do corpo influencia diretamente o comportamento das partículas projetadas. Quanto mais perto o utilizador estiver, mais concentradas e agitadas se tornam as partículas; quanto mais longe estiver, mais dispersas e lentas ficam. Pretende-se despertar curiosidade e incentivar a exploração através do movimento, mostrando como a presença humana pode deixar uma marca visual, mesmo que temporária, no espaço digital.
 
 ## b) Referências
+**Referência 1:**
+- **Text Rain — Camille Utterback e Romy Achituv (1999)** 
+(![media/REF01jpg.jpg]
+(https://camilleutterback.com/projects/text-rain/)
+Retirámos desta obra a ideia de transformar a presença e o movimento do corpo numa experiência visual interativa, em que os elementos digitais reagem à pessoa.
 
-[Referências conceptuais, artísticas e de design que sustentam o conceito. Para cada uma: link ou imagem + uma frase sobre o que se retira dela.]
+**Referência 2:**
 
-- **[Autor / título da obra](https://link)** — [o que se retira desta referência]
+
 - **[Autor / título da obra](https://link)** — [o que se retira desta referência]
 
 ![Referência visual](media/referencia-01.jpg)
