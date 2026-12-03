@@ -2,7 +2,7 @@
 
 > Um objeto que transforma a proximidade do utilizador em movimento de partículas digitais, quando este se aproxima ou afasta, para criar uma experiência visual interativa.
 
-![Fotografia principal do protótipo]
+[Fotografia principal do protótipo]
 
 ![alt text](Protótipo.png)
 
@@ -43,9 +43,11 @@ https://www.lozano-hemmer.com/airborne_series.php
 | Componente | Quantidade | Função no projeto | Input / Output |
 |------------|-----------:|-------------------|----------------|
 | Arduino UNO | 1 | Microcontrolador (MCU) | — |
-| [ex.: LDR + resistência 10 kΩ] | [1] | [o que sente] | Input |
-| [ex.: LED + resistência 220 Ω] | [1] | [o que faz] | Output |
-| [ex.: breadboard, fios, cabo USB] | [—] | [ligações e alimentação] | — |
+| Sensor Ultrassónico | [1] | Mede a distância entre o utilizador e o sensor | Input |
+| Computador | [1] | Recebe os dados do Arduino e executa a visualização interativa em p5.js  Output |
+| Projetor\Ecrâ | [1] | Apresenta a animação de partículas gerada pelo computador | Output |
+| Fios Jumper | [4] | Ligações entre o Arduino e o sensor | — |
+| Cabo USB| [1] | Liga o Arduino ao computador | — |
 
 ### Ligação ao computador (se existir)
 
@@ -53,8 +55,10 @@ https://www.lozano-hemmer.com/airborne_series.php
 
 | Sentido | O que circula pela porta série | Exemplo |
 |---------|--------------------------------|---------|
-| Computador → Arduino (input) | [ex.: tecla premida, volume do microfone, dados da webcam] | [o que provoca no objeto] |
-| Arduino → Computador (output) | [ex.: valor do sensor enviado com `Serial.println()`] | [o que aparece no ecrã / projetor / som] |
+| Computador → Arduino (input) | Não são enviados dados do computador para o Arduino durante a interação | - |
+| Arduino → Computador (output) | Valor da distância detetada pelo sensor, enviado através de Serial.println() | A proximidade do utilizador altera a concentração e a velocidade das partículas no ecrã/projetor.|
+
+> Nota: O Arduino envia valores numéricos de 0 a 100, correspondentes à intensidade calculada a partir da distância medida pelo sensor. O p5.js recebe esses valores e controla a animação.
 
 - **Sketch p5.js:** [link para o repositório]
 - **GitHub Pages:** [link para a página]
