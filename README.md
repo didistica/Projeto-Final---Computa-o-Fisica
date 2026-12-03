@@ -60,32 +60,50 @@ https://www.lozano-hemmer.com/airborne_series.php
 
 > Nota: O Arduino envia valores numéricos de 0 a 100, correspondentes à intensidade calculada a partir da distância medida pelo sensor. O p5.js recebe esses valores e controla a animação.
 
-- **Sketch p5.js:** [link para o repositório]
+- **Sketch p5.js:** ](https://github.com/didistica/Projeto-Final---Computa-o-Fisica/tree/main/Visual)
 - **GitHub Pages:** [link para a página]
 
 ## Esquema do circuito
 
-[Esquema desenhado (Tinkercad, Fritzing ou à mão) e/ou fotografia legível da montagem. Indicar os pinos usados.]
-
-![Esquema do circuito](media/esquema.png)
+![alt text](Circuito.png)
 
 | Pino do Arduino | Ligado a |
 |-----------------|----------|
-| [A0] | [sinal do LDR] |
-| [13] | [LED] |
-| 5V / GND | [alimentação] |
+| 10 | TRIG do sensor ultrassónico |
+| 9 | ECHO do sensor ultrassónico|
+| 5V | VCC do sensor |
+| GND | GND do sensor|
 
+> Esta tabela assume que utilizaram um sensor HC-SR04 de 4 pinos. Se for outro modelo, as ligações podem ser diferentes.
 ## d) MCU + Algoritmo
 
 ### Como funciona
 
-[Explicar a lógica: o que acontece no `setup()` (uma vez) e a cada volta do `loop()`. Pode ser texto, fluxograma ou pseudocódigo.]
+O Arduino UNO é responsável por receber e processar os dados do sensor de distância. No setup(), inicia a comunicação série com o computador e configura os pinos do sensor. No loop(), envia um sinal ao sensor ultrassónico para medir a distância do utilizador, calcula um valor de intensidade entre 0 e 100 e envia esse valor para o computador através da porta série. O programa em p5.js utiliza esses valores para controlar o movimento das partículas.
 
-```text
-SE [condição, ex.: valor do sensor < limiar]
-ENTÃO [ação, ex.: liga o LED]
-SENÃO [ação, ex.: desliga o LED]
-```
+**Pseudocódigo:**
+
+INÍCIO
+
+Configurar os pinos do sensor
+Iniciar comunicação série
+
+REPETIR:
+
+    Medir a distância do utilizador
+
+    SE a distância for pequena
+        Aumentar a intensidade
+        Concentrar as partículas
+        Aumentar a velocidade
+    SENÃO
+        Diminuir a intensidade
+        Dispersar as partículas
+        Diminuir a velocidade
+
+    Enviar o valor de intensidade para o computador
+
+FIM
 
 ### Calibração
 
@@ -93,9 +111,11 @@ SENÃO [ação, ex.: desliga o LED]
 
 | Situação | Valor lido |
 |----------|-----------:|
-| [ex.: luz ambiente] | [ ] |
-| [ex.: sensor tapado] | [ ] |
-| **Limiar escolhido** | **[ ]** |
+| Utilizador afastado (180 cm) | -|
+| Utilizador próximo (30 cm) | - |
+| **Intervalo de intensidade** | **0-100** |
+
+> O sensor ultrassónico foi testado a diferentes distâncias para verificar a sua resposta à proximidade do utilizador. Os valores obtidos foram utilizados para definir uma escala de intensidade entre 0 e 100, em que valores mais elevados representam uma maior proximidade.
 
 ### Código
 
