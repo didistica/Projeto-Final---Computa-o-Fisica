@@ -43,11 +43,11 @@ https://www.lozano-hemmer.com/airborne_series.php
 | Componente | Quantidade | Função no projeto | Input / Output |
 |------------|-----------:|-------------------|----------------|
 | Arduino UNO | 1 | Microcontrolador (MCU) | — |
-| Sensor Ultrassónico | [1] | Mede a distância entre o utilizador e o sensor | Input |
-| Computador | [1] | Recebe os dados do Arduino e executa a visualização interativa em p5.js  Output |
-| Projetor\Ecrâ | [1] | Apresenta a animação de partículas gerada pelo computador | Output |
-| Fios Jumper | [4] | Ligações entre o Arduino e o sensor | — |
-| Cabo USB| [1] | Liga o Arduino ao computador | — |
+| Sensor Ultrassónico | 1| Mede a distância entre o utilizador e o sensor | Input |
+| Computador | 1| Recebe os dados do Arduino e executa a visualização interativa em p5.js | Output/Processamento |
+| Projetor\Ecrâ | 1 | Apresenta a animação de partículas gerada pelo computador | Output |
+| Fios Jumper | 4| Ligações entre o Arduino e o sensor | — |
+| Cabo USB| 1 | Liga o Arduino ao computador | — |
 
 ### Ligação ao computador (se existir)
 
