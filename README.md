@@ -1,18 +1,19 @@
-# [Nome do projeto]
+# TRACE
 
-> [Uma frase que descreve o objeto: «Um objeto que ___ quando ___, para ___.»]
+> [Um objeto que transforma a proximidade do utilizador em movimento de partículas digitais, quando este se aproxima ou afasta, para criar uma experiência visual interativa.]
 
 ![Fotografia principal do protótipo](media/foto-principal.jpg)
 
-**Dupla:** [Nome 1] · [Nome 2]\
-**Turma:** [TJ / TL / TM]\
+**Dupla:** [Adriana Gomes] · [Matilde Ferreira]\
+**Turma:** [TM]\
 **Design de Inovação · Exercício Final de Computação Física · ESELx 2026/27**
 
 ---
 
 ## a) Conceito / Motivação
 
-[Porquê este objeto? Para quem? O que deve provocar em quem o usa? Descrever a intenção — um propósito (resolver, ajudar, informar) ou uma intenção artística/expressiva. 1 a 2 parágrafos.]
+O projeto TRACE pretende explorar a relação entre o corpo humano e o ambiente digital, transformando a proximidade física do utilizador numa experiência visual interativa.o objeto destina-se a qualquer pessoa que interaja com a instalação, convidando-a a experimentar como um gesto simples, como aproximar-se ou afastar-se de um sensor, pode transformar uma composição digital.
+A intenção é artística e expressiva: criar uma experiência imersiva em que a presença do corpo influencia diretamente o comportamento das partículas projetadas. Quanto mais perto o utilizador estiver, mais concentradas e agitadas se tornam as partículas; quanto mais longe estiver, mais dispersas e lentas ficam. Pretende-se despertar curiosidade e incentivar a exploração através do movimento, mostrando como a presença humana pode deixar uma marca visual, mesmo que temporária, no espaço digital.
 
 ## b) Referências
 
