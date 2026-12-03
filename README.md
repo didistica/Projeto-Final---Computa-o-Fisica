@@ -1,6 +1,6 @@
 # TRACE
 
-> [Um objeto que transforma a proximidade do utilizador em movimento de partículas digitais, quando este se aproxima ou afasta, para criar uma experiência visual interativa.]
+> Um objeto que transforma a proximidade do utilizador em movimento de partículas digitais, quando este se aproxima ou afasta, para criar uma experiência visual interativa.
 
 ![Fotografia principal do protótipo](media/foto-principal.jpg)
 
@@ -23,14 +23,16 @@ A intenção é artística e expressiva: criar uma experiência imersiva em que 
 
 https://camilleutterback.com/projects/text-rain/
 
-Retirámos desta obra a ideia de transformar a presença e o movimento do corpo numa experiência visual interativa, em que os elementos digitais reagem à pessoa.
+-> Retirámos desta obra a ideia de transformar a presença e o movimento do corpo numa experiência visual interativa, em que os elementos digitais reagem à pessoa.
 
 **Referência 2:**
+- **Airborne Series — Rafael Lozano-Hemmer (2015)**
 
+![alt text](REF02.jpg)
 
-- **[Autor / título da obra](https://link)** — [o que se retira desta referência]
+https://www.lozano-hemmer.com/airborne_series.php
 
-![Referência visual](media/referencia-01.jpg)
+-> A forma como a proximidade do público altera o comportamento de elementos visuais, criando movimentos turbulentos quando a pessoa se aproxima e mais tranquilidade quando se afasta.
 
 ## c) Inputs / Outputs
 
