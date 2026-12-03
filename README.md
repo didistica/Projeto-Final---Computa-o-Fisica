@@ -82,6 +82,7 @@ https://www.lozano-hemmer.com/airborne_series.php
 O Arduino UNO é responsável por receber e processar os dados do sensor de distância. No setup(), inicia a comunicação série com o computador e configura os pinos do sensor. No loop(), envia um sinal ao sensor ultrassónico para medir a distância do utilizador, calcula um valor de intensidade entre 0 e 100 e envia esse valor para o computador através da porta série. O programa em p5.js utiliza esses valores para controlar o movimento das partículas.
 
 **Pseudocódigo:**
+
 INÍCIO
 
     Medir a distância do utilizador
