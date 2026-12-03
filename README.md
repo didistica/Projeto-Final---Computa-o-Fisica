@@ -18,7 +18,8 @@ A intenção é artística e expressiva: criar uma experiência imersiva em que 
 ## b) Referências
 **Referência 1:**
 - **Text Rain — Camille Utterback e Romy Achituv (1999)** 
-![media/REF01jpg.jpg]
+
+![alt text](REF01jpg.jpg)
 
 https://camilleutterback.com/projects/text-rain/
 
