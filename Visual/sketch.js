@@ -8,9 +8,7 @@ let particulas = [];
 let totalParticulas = 600;
 
 function setup() {
-
   createCanvas(windowWidth, windowHeight);
-
   background(0);
 
   // Criar partículas
@@ -41,7 +39,6 @@ function draw() {
     let dados = serial.readUntil("\n");
 
     if (dados.length > 0) {
-
       let valor = parseFloat(dados.trim());
 
       if (!isNaN(valor)) {
@@ -55,11 +52,11 @@ function draw() {
     window.estadoSerial.html("DISCONNECTED");
   }
 
-  // Suavizar a reação
+  // Reação mais rápida à distância
   intensidadeSuave = lerp(
     intensidadeSuave,
     intensidade,
-    0.08
+    0.25
   );
 
   // Fundo com rastos
@@ -80,7 +77,6 @@ function draw() {
 class Particula {
 
   constructor() {
-
     this.x = random(width);
     this.y = random(height);
 
@@ -89,8 +85,7 @@ class Particula {
 
     this.tamanho = random(1.5, 3.5);
 
-    // Cada partícula tem uma posição relativa
-    // dentro da nuvem
+    // Posição relativa dentro da nuvem
     this.orbita = random(0.15, 1);
   }
 
@@ -116,15 +111,15 @@ class Particula {
 
     if (distanciaCentro > 0) {
 
-      // Controlar a distância entre partículas
       let diferenca = distanciaCentro - raioDesejado;
 
+      // Maior força de concentração
       let forcaCentro = map(
         movimento,
         0,
         100,
-        0.0005,
-        0.035
+        0.001,
+        0.055
       );
 
       this.vx += (dx / distanciaCentro) *
@@ -134,11 +129,11 @@ class Particula {
         diferenca * forcaCentro;
     }
 
-    // Movimento orgânico
+    // Movimento orgânico mais dinâmico
     let angulo = noise(
       this.x * 0.003,
       this.y * 0.003,
-      frameCount * 0.004
+      frameCount * 0.008
     ) * TWO_PI * 4;
 
     // Mais perto = mais movimento
@@ -146,8 +141,8 @@ class Particula {
       movimento,
       0,
       100,
-      0.15,
-      5
+      0.3,
+      8
     );
 
     this.vx += cos(angulo) * forcaMovimento * 0.12;
@@ -158,8 +153,8 @@ class Particula {
       movimento,
       0,
       100,
-      1,
-      11
+      2,
+      15
     );
 
     this.vx = constrain(
@@ -211,7 +206,6 @@ class Particula {
     );
 
     noStroke();
-
     fill(255, brilho);
 
     circle(
@@ -226,8 +220,7 @@ class Particula {
 // Adaptar ao tamanho do ecrã
 
 function windowResized() {
-
   resizeCanvas(windowWidth, windowHeight);
-
   background(0);
 }
+
