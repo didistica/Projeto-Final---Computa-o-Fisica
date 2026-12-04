@@ -1,4 +1,3 @@
-
 #include <Arduino.h>
 
 const int TRIG_PIN = 10;
@@ -29,7 +28,7 @@ void loop() {
   digitalWrite(TRIG_PIN, LOW);
 
   // Medir distância
-  unsigned long tempo = pulseIn(ECHO_PIN, HIGH, 20000);
+  unsigned long tempo = pulseIn(ECHO_PIN, HIGH, 30000);
 
   if (tempo > 0) {
 
@@ -53,9 +52,9 @@ void loop() {
 
   // Suavizar alterações
   intensidadeSuave +=
-    (intensidadeAlvo - intensidadeSuave) * 0.45;
+    (intensidadeAlvo - intensidadeSuave) * 0.25;
 
   Serial.println((int)intensidadeSuave);
 
-  delay(20);
+  delay(40);
 }
