@@ -6,6 +6,7 @@
 let camera;
 let poseNet;
 let poses = [];
+let nivelVertical = 0.1;
 
 let particulas = [];
 let totalParticulas = 700;
@@ -66,26 +67,30 @@ function setup() {
 
 function draw() {
   // Fundo com rastos
-  background(0, 22);
+  background(0, 28);
 
   // Suavizar os valores
   velocidadeSuave = lerp(
     velocidadeSuave,
     velocidadeCorpo,
-    0.12
+    0.22
   );
 
   intensidadeSuave = lerp(
     intensidadeSuave,
     intensidadeSensor,
-    0.06
+    0.12
   );
+
+  blendMode(SCREEN);
 
   // Atualizar e desenhar partículas
   for (let p of particulas) {
     p.atualizar();
     p.mostrar();
   }
+
+  blendMode(BLEND);
 
   // Informação discreta
   noStroke();
@@ -125,7 +130,7 @@ function atualizarPontosDoCorpo() {
         y: (pose.leftShoulder.y + pose.rightShoulder.y) / 2
       }
     : pontoValido(pose.nose)
-      ? { x: pose.nose.x, y: pose.nose.y + 80 }
+      ? { x: pose.nose.x, y: pose.nose.y }
       : null;
 
   let novaEsquerda = pontoValido(pose.leftWrist)
@@ -136,30 +141,34 @@ function atualizarPontosDoCorpo() {
     ? { x: pose.rightWrist.x, y: pose.rightWrist.y }
     : null;
 
+  let centroConvertido = converterPonto(novoCentro);
+  let esquerdaConvertida = converterPonto(novaEsquerda);
+  let direitaConvertida = converterPonto(novaDireita);
+
   // Calcular a velocidade do movimento entre deteções
   let movimento = 0;
   let pontosComparados = 0;
 
-  movimento += calcularMovimento(corpo.centro, novoCentro);
-  if (corpo.centro && novoCentro) pontosComparados++;
+  movimento += calcularMovimento(corpo.centro, centroConvertido);
+  if (corpo.centro && centroConvertido) pontosComparados++;
 
-  movimento += calcularMovimento(corpo.esquerda, novaEsquerda);
-  if (corpo.esquerda && novaEsquerda) pontosComparados++;
+  movimento += calcularMovimento(corpo.esquerda, esquerdaConvertida);
+  if (corpo.esquerda && esquerdaConvertida) pontosComparados++;
 
-  movimento += calcularMovimento(corpo.direita, novaDireita);
-  if (corpo.direita && novaDireita) pontosComparados++;
+  movimento += calcularMovimento(corpo.direita, direitaConvertida);
+  if (corpo.direita && direitaConvertida) pontosComparados++;
 
   if (pontosComparados > 0) {
     velocidadeCorpo = constrain(
-      (movimento / pontosComparados) * 0.7,
+      (movimento / pontosComparados) * 1.15,
       0,
       100
     );
   }
 
-  corpo.centro = converterPonto(novoCentro);
-  corpo.esquerda = converterPonto(novaEsquerda);
-  corpo.direita = converterPonto(novaDireita);
+  corpo.centro = suavizarPonto(corpo.centro, centroConvertido);
+  corpo.esquerda = suavizarPonto(corpo.esquerda, esquerdaConvertida);
+  corpo.direita = suavizarPonto(corpo.direita, direitaConvertida);
 }
 
 function pontoValido(ponto) {
@@ -171,7 +180,22 @@ function converterPonto(ponto) {
 
   return {
     x: width - map(ponto.x, 0, 640, 0, width),
-    y: map(ponto.y, 0, 480, 0, height)
+    y: constrain(
+      map(ponto.y, 0, 480, 0, height) - height * nivelVertical,
+      24,
+      height - 24
+    )
+  };
+}
+
+function suavizarPonto(anterior, atual) {
+  if (!atual) return null;
+  if (!anterior) return atual;
+
+  let resposta = 0.62;
+  return {
+    x: lerp(anterior.x, atual.x, resposta),
+    y: lerp(anterior.y, atual.y, resposta)
   };
 }
 
@@ -180,8 +204,7 @@ function calcularMovimento(anterior, atual) {
 
   return dist(
     anterior.x, anterior.y,
-    width - map(atual.x, 0, width, 0, width),
-    atual.y
+    atual.x, atual.y
   );
 }
 
@@ -281,8 +304,8 @@ class Particula {
       let dy = alvo.y - this.y;
 
       // A distância do sensor controla a concentração
-      let atracao = map(intensidadeSuave, 0, 100, 0.0008, 0.012);
-      let raio = map(intensidadeSuave, 0, 100, 150, 45);
+      let atracao = map(intensidadeSuave, 0, 100, 0.002, 0.018);
+      let raio = map(intensidadeSuave, 0, 100, 180, 55);
 
       let angulo = noise(
         this.x * 0.003,
@@ -290,8 +313,8 @@ class Particula {
         frameCount * 0.003 + this.offset
       ) * TWO_PI * 2;
 
-      let movimento = map(velocidadeSuave, 0, 100, 0.1, 1.5);
-      let energia = map(intensidadeSuave, 0, 100, 0.15, 1);
+      let movimento = map(velocidadeSuave, 0, 100, 0.15, 2.2);
+      let energia = map(intensidadeSuave, 0, 100, 0.25, 1.25);
 
       // Movimento orgânico
       this.vx += dx * atracao;
@@ -303,9 +326,9 @@ class Particula {
       // Pequena dispersão em redor do corpo
       let d = sqrt(dx * dx + dy * dy);
 
-      if (d > raio * 3) {
-        this.x += dx * 0.025;
-        this.y += dy * 0.025;
+      if (d > raio * 2.6) {
+        this.x += dx * 0.038;
+        this.y += dy * 0.038;
       }
 
     } else {
@@ -317,7 +340,7 @@ class Particula {
     let velocidadeMaxima = map(
       intensidadeSuave,
       0, 100,
-      1.5, 9
+      2.2, 12
     );
 
     this.vx = constrain(this.vx, -velocidadeMaxima, velocidadeMaxima);
@@ -326,8 +349,8 @@ class Particula {
     this.x += this.vx;
     this.y += this.vy;
 
-    this.vx *= 0.94;
-    this.vy *= 0.94;
+    this.vx *= 0.96;
+    this.vy *= 0.96;
 
     // Reaparecer do lado oposto ao sair do ecrã
     if (this.x < 0) this.x = width;
@@ -338,9 +361,12 @@ class Particula {
 
   mostrar() {
     let brilho = map(intensidadeSuave, 0, 100, 100, 245);
-    let tamanho = map(intensidadeSuave, 0, 100, 1.2, 3);
+    let tamanho = map(intensidadeSuave, 0, 100, 1.2, 3.8);
 
     noStroke();
+    fill(255, brilho * 0.16);
+    circle(this.x, this.y, tamanho * 3.2);
+
     fill(255, brilho);
     circle(this.x, this.y, tamanho);
   }
